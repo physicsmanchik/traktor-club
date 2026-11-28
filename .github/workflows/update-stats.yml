@@ -1,1 +1,21 @@
 
+name: Автообновление статистики
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачать сайт
+        uses: actions/checkout@v4
+
+      - name: Обновить статистику
+        run: |
+          echo "Автообновление подключено"
