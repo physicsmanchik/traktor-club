@@ -1,4 +1,3 @@
-
 name: Автообновление статистики
 
 on:
@@ -16,6 +15,12 @@ jobs:
       - name: Скачать сайт
         uses: actions/checkout@v4
 
-      - name: Обновить статистику
+      - name: Запустить Python
+        run: python scripts/update_stats.py
+
+      - name: Сохранить обновлённые данные
         run: |
-          echo "Автообновление подключено"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/khl.json
+          git diff --cached --quiet || (git commit -m "Обновление статистики КХЛ" && git push)
