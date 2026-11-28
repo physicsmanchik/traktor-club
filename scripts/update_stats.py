@@ -1,3 +1,4 @@
+
 import json
 import time
 import urllib.request
@@ -25,12 +26,15 @@ def main():
             "stage": "regular",
             "page": page
         })
+
         if not isinstance(batch, list) or not batch:
             break
 
         matches.extend(batch)
+
         if len(batch) < 16:
             break
+
         time.sleep(1)
 
     team = get_data("team_v2.json", {
@@ -39,20 +43,34 @@ def main():
         "stage": "regular"
     })
 
+    traktor_matches = []
+
+    for match in matches:
+        event = match.get("event", match)
+
+        team_a = event.get("team_a", {})
+        team_b = event.get("team_b", {})
+
+        if team_a.get("id") == 28 or team_b.get("id") == 28:
+            traktor_matches.append(match)
+
     result = {
         "updated": datetime.now(timezone.utc).isoformat(),
         "matches": matches,
+        "traktor_matches": traktor_matches,
         "team": team
     }
 
     Path("data").mkdir(exist_ok=True)
+
     Path("data/khl.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2),
         encoding="utf-8"
     )
 
-    print("Матчей загружено:", len(matches))
-    print("Данные команды Трактор загружены")
+    print("Всего матчей:", len(matches))
+    print("Матчей Трактора:", len(traktor_matches))
+    print("Данные команды загружены")
 
 if __name__ == "__main__":
     main()
