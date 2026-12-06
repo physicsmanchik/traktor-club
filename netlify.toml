@@ -1,8 +1,0 @@
-# Сайт статический: сборки нет, публикуем корень репозитория как есть.
-[build]
-  publish = "."
-
-[[headers]]
-  for = "/data.js"
-  [headers.values]
-    Cache-Control = "public, max-age=300, must-revalidate"
